@@ -1,152 +1,48 @@
 <!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Login App</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 20px;
-      background: #f3f3f3;
-    }
-    h1 {
-      text-align: center;
-    }
-    .container {
-      display: flex;
-      justify-content: space-around;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-    form {
-      background: white;
-      padding: 20px;
-      border-radius: 10px;
-      box-shadow: 0 0 5px rgba(0,0,0,0.1);
-      width: 300px;
-    }
-    label {
-      display: block;
-      margin-top: 10px;
-    }
-    input {
-      width: 100%;
-      padding: 8px;
-      margin-top: 5px;
-      box-sizing: border-box;
-    }
-    button {
-      margin-top: 15px;
-      width: 100%;
-      padding: 10px;
-      background-color: #4CAF50;
-      color: white;
-      border: none;
-      border-radius: 5px;
-      cursor: pointer;
-    }
-    button:hover {
-      background-color: #45a049;
-    }
-    #missatge {
-      text-align: center;
-      margin-top: 20px;
-      font-weight: bold;
-    }
-  </style>
-</head>
-<body>
-  <h1>Login i Registre</h1>
-  <div class="container">
-    <!-- Formulari Login -->
-    <form id="loginForm">
-      <h2>Login</h2>
-      <label for="loginUser">Nom d'usuari:</label>
-      <input type="text" id="loginUser" required>
-      
-      <label for="loginPass">Contrasenya:</label>
-      <input type="password" id="loginPass" required>
-      
-      <button type="submit">Entrar</button>
-    </form>
+<html lang="ca">
+  <head>
+    <meta charset="UTF-8">
+    <title>AMS2 Login - ALS</title>
+    <link rel="stylesheet" href="css/index.css">
+    <script src="js/index.js"></script>
+  </head>
 
-    <!-- Formulari Registre -->
-    <form id="registerForm">
-      <h2>Registre</h2>
-      <label for="regEmail">Email:</label>
-      <input type="email" id="regEmail" required>
+  <body>
+    <div class="container">
+      <h1>Aplicació d'Usuari</h1>
 
-      <label for="regUser">Nom d'usuari:</label>
-      <input type="text" id="regUser" required>
+      <!-- Botó per alternar formularis -->
+      <button id="toggleBtn" class="toggle-btn">Canvia a Registre</button>
 
-      <label for="regPass">Contrasenya:</label>
-      <input type="password" id="regPass" required>
+      <!-- Formulari de Login -->
+      <div id="loginSection" class="form-box">
+        <h2>Login</h2>
+        <form id="loginForm">
+          <label>Usuari:</label><br>
+          <input type="text" id="loginUser" required><br>
+          <label>Contrasenya:</label><br>
+          <input type="password" id="loginPass" required><br><br>
+          <button type="submit" class="action-btn">Entrar</button>
+        </form>
+      </div>
 
-      <label for="regPass2">Repeteix contrasenya:</label>
-      <input type="password" id="regPass2" required>
+      <!-- Formulari de Registre -->
+      <div id="registerSection" class="form-box" style="display: none;">
+        <h2>Registre</h2>
+        <form id="registerForm">
+          <label>Email:</label><br>
+          <input type="email" id="regEmail" required><br>
+          <label>Nom d'usuari:</label><br>
+          <input type="text" id="regUser" required><br>
+          <label>Contrasenya:</label><br>
+          <input type="password" id="regPass" required><br>
+          <label>Confirma contrasenya:</label><br>
+          <input type="password" id="regPass2" required><br><br>
+          <button type="submit" class="action-btn">Registrar</button>
+        </form>
+      </div>
 
-      <button type="submit">Registrar</button>
-    </form>
-  </div>
-
-  <div id="missatge"></div>
-
-  <script>
-    // Diccionari d'usuaris amb un usuari predefinit
-    const usuaris = {
-      "admin": { password: "1234", email: "admin@example.com" }
-    };
-
-    const loginForm = document.getElementById("loginForm");
-    const registerForm = document.getElementById("registerForm");
-    const missatge = document.getElementById("missatge");
-
-    // --- LOGIN ---
-    loginForm.addEventListener("submit", function(e) {
-      e.preventDefault();
-
-      const user = document.getElementById("loginUser").value.trim();
-      const pass = document.getElementById("loginPass").value;
-
-      if (usuaris[user] && usuaris[user].password === pass) {
-        missatge.textContent = "✅ Login correcte! Benvingut/da, " + user;
-        missatge.style.color = "green";
-      } else {
-        missatge.textContent = "❌ Usuari o contrasenya incorrectes.";
-        missatge.style.color = "red";
-      }
-
-      loginForm.reset();
-    });
-
-    // --- REGISTRE ---
-    registerForm.addEventListener("submit", function(e) {
-      e.preventDefault();
-
-      const email = document.getElementById("regEmail").value.trim();
-      const user = document.getElementById("regUser").value.trim();
-      const pass = document.getElementById("regPass").value;
-      const pass2 = document.getElementById("regPass2").value;
-
-      if (pass !== pass2) {
-        missatge.textContent = "❌ Les contrasenyes no coincideixen.";
-        missatge.style.color = "red";
-        return;
-      }
-
-      if (usuaris[user]) {
-        missatge.textContent = "⚠️ Aquest usuari ja existeix.";
-        missatge.style.color = "orange";
-        return;
-      }
-
-      usuaris[user] = { password: pass, email: email };
-      missatge.textContent = "✅ Usuari registrat correctament! Ja pots fer login.";
-      missatge.style.color = "green";
-
-      registerForm.reset();
-    });
-  </script>
-</body>
+      <p id="missatge"></p>
+    </div>
+  </body>
 </html>
